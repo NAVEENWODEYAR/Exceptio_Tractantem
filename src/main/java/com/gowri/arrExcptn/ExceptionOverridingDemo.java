@@ -1,13 +1,15 @@
-/**
- * @author NaveenWodeyar
- * @date 02-Dec-2026 9:14:54 am
- */
 package com.gowri.arrExcptn;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
+/**
+ * @author NaveenWodeyar
+ * @date 02-Dec-2026 9:14:54 am
+ */
+
 class DataReader {
+	
     // Declares a checked exception
     public void readFile() throws IOException {
         System.out.println("DataReader: reading generic data source...");
@@ -19,6 +21,7 @@ class DataReader {
         System.out.println("DataReader: parsing data...");
     }
 }
+
 
 class FileDataReader extends DataReader {
 
@@ -36,6 +39,7 @@ class FileDataReader extends DataReader {
         throw new IllegalArgumentException("Malformed record");
     }
 }
+
 
 class MemoryDataReader extends DataReader {
 
@@ -65,6 +69,7 @@ class MemoryDataReader extends DataReader {
 public class ExceptionOverridingDemo {
 
     public static void main(String[] args) {
+    	
         DataReader fileReader = new FileDataReader();
         try {
             // Compile-time type is DataReader (expects IOException),
@@ -87,6 +92,8 @@ public class ExceptionOverridingDemo {
             parser.parse();
         } catch (IllegalArgumentException ex) {
             System.out.println("Caught unchecked exception: " + ex.getMessage());
+            System.out.println("Exception occurred in main: " + ex);
         }
     }
+    
 }
